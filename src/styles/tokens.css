@@ -1,6 +1,7 @@
 /* Design A ("Ledger"): white paper, two washes for every surface, three inks, and one accent, the
- * depth ramp from violet (layer 0) to cyan (the last layer). No borders, no shadows except the
- * frosted tip's. One easing curve for everything that moves. */
+ * depth ramp from violet (layer 0) to cyan (the last layer), with a second ramp, brass to pale gold,
+ * for a second kind of thing at the same depths. No borders, no shadows except the frosted tip's. One
+ * easing curve for everything that moves. */
 
 :root {
   color-scheme: light;
@@ -13,8 +14,14 @@
   --ink3: #636b7d;
   --deep: #6a4fe0;
   --late: #0b87ad;
-  /* The current depth's place on the ramp: a product resets it as the depth changes (neuron-lens.com
-   * sets it per layer). */
+  /* The second ramp, the same depths in lamplight: for a second kind of thing a product has to tell
+   * from its first. In the light theme it is lighter than the first ramp, because brass any darker is
+   * brown. */
+  --deep2: #ad7c0e;
+  --late2: #bea32b;
+  /* The current depth's place on a ramp: a product resets it as the depth changes (neuron-lens.com
+   * sets it per layer), from the second ramp for a thing of the second kind. Never mixed across the
+   * two. */
   --tint: color-mix(in oklch, var(--deep) 70%, var(--late));
   --float: 0 12px 32px rgb(14 17 23 / 0.12), 0 1px 4px rgb(14 17 23 / 0.08);
 
@@ -71,6 +78,8 @@
   --ink3: #8a93a6;
   --deep: #a08bff;
   --late: #4fd8f5;
+  --deep2: #d7a447;
+  --late2: #ecd564;
   --float: 0 12px 32px rgb(0 0 0 / 0.5);
 }
 
@@ -85,6 +94,8 @@
     --ink3: #8a93a6;
     --deep: #a08bff;
     --late: #4fd8f5;
+    --deep2: #d7a447;
+    --late2: #ecd564;
     --float: 0 12px 32px rgb(0 0 0 / 0.5);
   }
 }

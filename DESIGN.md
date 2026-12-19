@@ -18,6 +18,11 @@ card per piece) is https://claude.ai/artifact/EySC7fJPJAtVAmhFndggfx; re-sync it
   layer 0) to `--late` (cyan, the last layer), set as `--tint` by the product for the current
   depth (in neuron-lens.com's explorer, the current layer). It fills (a marked token, a meter, a
   bar); it never colours text.
+- **A second ramp for a second kind.** A product whose things come in two kinds draws the second kind
+  on the second ramp, `--deep2` (brass) to `--late2` (pale gold): the same depths in lamplight. Place
+  on a ramp is still depth; which ramp is kind. A thing's `--tint` comes from one ramp, set where that
+  thing is drawn, and is never mixed across the two. It is not emphasis, decoration or a warning, so a
+  product with one kind of thing never uses it, and the marks and the cards stay on the first.
 - **Show, don't tell.** No explanatory paragraphs or provenance in a working view. A number, a token
   or a picture beats a sentence; a sentence that is still needed goes in a tip (`data-tip`) or on
   an About page. (neuron-lens.com's explorer carries one credit, "Labels by Claude Haiku 5.5".)
@@ -84,6 +89,8 @@ and little small text.
 | `--ink3` | `#636B7D` | `#8A93A6` |
 | `--deep` | `#6A4FE0` | `#A08BFF` |
 | `--late` | `#0B87AD` | `#4FD8F5` |
+| `--deep2` | `#AD7C0E` | `#D7A447` |
+| `--late2` | `#BEA32B` | `#ECD564` |
 
 The theme is auto (the system's look, stored nowhere), light or dark. The one theme button
 (`ThemeButton`) steps auto → the system's opposite → the system's own look → auto, showing and naming
@@ -91,11 +98,19 @@ the step it would take, so every step but the last changes the page. Each produc
 under its own key: `createTheme({ key })` owns it, and `theme-preflight.js`, loaded in the head with
 the same key in `data-ledger-theme-key`, applies it before first paint.
 
-Tints of the accent, always mixed with `color-mix(in oklch, …)`: 9% (a token a head attended to),
+The second ramp is warm where the first is cool, brass to pale gold beside violet through blue to cyan:
+the one difference that survives a 9% tint and red-green colour blindness. It keeps clear of red, of
+orange and of green, so that no depth reads as an error, a warning or a success, and it is a little
+quieter than the first ramp, a metal more than a light. Its hue has less far to go than the first
+ramp's, so it also lightens toward late. In the light theme it is lighter than the first ramp
+(`--deep2` 3.7:1 on paper and `--late2` 2.5:1, where `--late` is 4.1:1), because brass any darker is
+brown.
+
+Tints of the accent, from either ramp, always mixed with `color-mix(in oklch, …)`: 9% (a token a head attended to),
 14% (a token two reads agree on, and that word wherever else it appears in its `data-link-scope`, a
 translated token by its English, so a word never shows two ways on a page), 22% (the token a unit fired on), 26% (variants of a hovered token).
 
-No colour stands for an error, a warning or danger: the one hue is depth. A failure is one plain
+No colour stands for an error, a warning or danger: hue is depth, on either ramp. A failure is one plain
 sentence and one way out; an invalid field darkens toward ink, `color-mix(in oklab, var(--ink) 14%, …)`
 over its own fill, with its reason under it; a destructive action asks to be confirmed.
 

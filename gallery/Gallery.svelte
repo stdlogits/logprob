@@ -21,7 +21,13 @@
     { value: "0", label: "1", hint: "The last layer" },
   ];
   let depth = $state("75");
-  const tint = $derived(`color-mix(in oklch, var(--deep) ${depth}%, var(--late))`);
+  // Which ramp the page's accent is on: the second is for a second kind of thing at the same depths.
+  const RAMPS = [
+    { value: "", label: "first", hint: "deep → late" },
+    { value: "2", label: "second", hint: "deep2 → late2" },
+  ];
+  let ramp = $state("");
+  const tint = $derived(`color-mix(in oklch, var(--deep${ramp}) ${depth}%, var(--late${ramp}))`);
 
   const INKS = ["ink", "ink2", "ink3"];
   const MIXES = [9, 14, 22, 26];
@@ -151,8 +157,18 @@
           <div class="ramp-names meta"><span>deep</span><span>late</span></div>
         </div>
         <div class="cell">
+          <h3 class="head">deep2 → late2</h3>
+          <div class="ramp">
+            {#each [100, 75, 50, 25, 0] as share (share)}<span class="tile" style:background="color-mix(in oklch, var(--deep2) {share}%, var(--late2))"></span>{/each}
+          </div>
+          <div class="ramp-names meta"><span>deep2</span><span>late2</span></div>
+        </div>
+        <div class="cell">
           <h3 class="head">tint</h3>
-          <Segmented options={DEPTHS} value={depth} onchange={(value) => (depth = value)} label="Depth" />
+          <div class="tint-controls">
+            <Segmented options={RAMPS} value={ramp} onchange={(value) => (ramp = value)} label="Ramp" />
+            <Segmented options={DEPTHS} value={depth} onchange={(value) => (depth = value)} label="Depth" />
+          </div>
           <div class="mixes">
             <span class="tile" style:background="var(--tint)"></span>
             {#each MIXES as mix (mix)}<span class="mix" style:background="color-mix(in oklch, var(--tint) {mix}%, transparent)"><span class="meta num">{mix}%</span></span>{/each}
@@ -405,6 +421,7 @@
   .inks { display: flex; gap: var(--s5); }
   .ink { display: grid; justify-items: start; font: var(--type-heading); }
   .ramp, .mixes { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .tint-controls { display: flex; flex-wrap: wrap; gap: var(--s2); }
   .tile { width: 40px; height: 40px; border-radius: var(--r-col); }
   .ramp-names { display: flex; justify-content: space-between; width: calc(5 * 40px + 4 * var(--s2)); }
   .mix { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-col); }
