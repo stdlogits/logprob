@@ -4,12 +4,12 @@
     Context, Expander, Icon, IconButton, LabelText, Meter, MorphText, Segmented, Swap, Switch, Tabs, ThemeButton, Token,
     createTheme, expand, fadeIn, fadeOut, glide, hideTip, rise, showTip, stagger, swell, tips,
     type ContextLine, type IconName,
-  } from "@stdlogits/ledger";
-  import pkg from "@stdlogits/ledger/package.json";
+  } from "@stdlogits/logprob";
+  import pkg from "@stdlogits/logprob/package.json";
   import { english } from "./translator.svelte";
 
-  // Every piece of Ledger on one page, in whichever theme the button picks.
-  const theme = createTheme({ key: "ledger.gallery.theme" });
+  // Every piece of Logprob on one page, in whichever theme the button picks.
+  const theme = createTheme({ key: "logprob.gallery.theme" });
   onMount(() => theme.start());
 
   // The depth the accent stands for: deep's share of the mix, 100 at the first layer, 0 at the last.
@@ -121,13 +121,13 @@
 
 <div class="gallery" style:--tint={tint} use:tips>
   <header>
-    <span class="mark">Ledger</span>
+    <span class="mark">Logprob</span>
     <span class="meta">{pkg.name} {pkg.version}</span>
     <ThemeButton {theme} />
   </header>
 
   <main>
-    <h1>Ledger</h1>
+    <h1>Logprob</h1>
 
     <!-- ---------- colour -->
     <section>
@@ -184,7 +184,7 @@
         {#each TYPES as type (type)}
           <div class="type">
             <span class="meta">{type}</span>
-            <span class="sample" style:font="var(--type-{type})" style:color={type === "head" ? "var(--ink3)" : undefined}>Ledger 0.42</span>
+            <span class="sample" style:font="var(--type-{type})" style:color={type === "head" ? "var(--ink3)" : undefined}>Logprob 0.42</span>
           </div>
         {/each}
       </div>

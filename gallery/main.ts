@@ -1,6 +1,6 @@
 import { mount } from "svelte";
-import "@stdlogits/ledger/ledger.css";
-import { setTranslator } from "@stdlogits/ledger";
+import "@stdlogits/logprob/logprob.css";
+import { setTranslator } from "@stdlogits/logprob";
 import { translator } from "./translator.svelte";
 import Gallery from "./Gallery.svelte";
 

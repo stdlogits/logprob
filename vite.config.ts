@@ -3,7 +3,7 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// The gallery: every piece of Ledger on one page (gallery/). It imports the package by its own name, so
+// The gallery: every piece of Logprob on one page (gallery/). It imports the package by its own name, so
 // it goes through the exports map as a product does.
 const PREFLIGHT = "theme-preflight.js";
 
@@ -12,7 +12,7 @@ const PREFLIGHT = "theme-preflight.js";
 function themePreflight(): Plugin {
   const source = () => readFileSync(new URL(`./src/${PREFLIGHT}`, import.meta.url));
   return {
-    name: "ledger-theme-preflight",
+    name: "logprob-theme-preflight",
     configureServer(server) {
       server.middlewares.use(`/${PREFLIGHT}`, (_request, response) => {
         response.setHeader("Content-Type", "text/javascript");

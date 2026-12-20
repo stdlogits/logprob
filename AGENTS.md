@@ -2,22 +2,22 @@
 
 ## What this is
 
-`@stdlogits/ledger` is Ledger, the design language of every Standard Logits product
+`@stdlogits/logprob` is Logprob, the design language of every Standard Logits product
 (standardlogits.com, neuron-lens.com, drowse.ai, the drowse dashboard), as a package of source: the
 tokens, base styles and Wix Madefor faces, the motion, the tip, the theme, and the Svelte 5 pieces drawn
 in them. `DESIGN.md` is the design; it and `src/` are the source of truth. It was extracted from
-neuron-lens.com, which used to define Ledger (README, provenance).
+neuron-lens.com, which used to define Logprob (README, provenance).
 
-**A change here is a change to Ledger.** Every product draws in it and sees the change at its next pin
+**A change here is a change to Logprob.** Every product draws in it and sees the change at its next pin
 bump. Change `DESIGN.md` in the same commit, re-sync the design system made from it
 (https://claude.ai/artifact/EySC7fJPJAtVAmhFndggfx), and look at the gallery in both themes and at
-320 px. A piece's markup, styling and motion change only as a deliberate change to Ledger, never as a
+320 px. A piece's markup, styling and motion change only as a deliberate change to Logprob, never as a
 side effect of serving one product.
 
 ## Layout
 
 - `src/index.ts`: the one JS entry (the pieces, motion, the tip, the theme, tokens, translation).
-- `src/styles/`: `tokens.css`, `base.css`, `fonts.css`, and `ledger.css`, which imports the three in
+- `src/styles/`: `tokens.css`, `base.css`, `fonts.css`, and `logprob.css`, which imports the three in
   that order.
 - `src/styles/card.css` and `src/paint/`: a social card's type and its paint (`brush.py`, the engine;
   `dusk.py`, the ramp and what the paintings share). Python, run by each product's image script from
@@ -31,7 +31,7 @@ side effect of serving one product.
   `data-link-scope`'s reads agree on, shared by its tokens).
 - `src/ui/`: the pieces.
 - `src/theme-preflight.js`: the pre-paint theme script, a classic script that reads its
-  `data-ledger-theme-key` attribute.
+  `data-logprob-theme-key` attribute.
 - `gallery/`: every piece on one page, the Vite root. It imports the package by its own name, so it goes
   through the exports map as a product does; `vite.config.ts` serves `theme-preflight.js` the way a
   product would. `gallery/translator.svelte.ts` is a stand-in translator.
@@ -59,7 +59,7 @@ side effect of serving one product.
 As a git dependency at a tag or a commit, never a branch:
 
 ```json
-"dependencies": { "@stdlogits/ledger": "github:stdlogits/ledger#v0.1.3" }
+"dependencies": { "@stdlogits/logprob": "github:stdlogits/logprob#v0.2.0" }
 ```
 
 To release: bump `version` in `package.json`, commit, tag `v<version>`, push the tag; each product then

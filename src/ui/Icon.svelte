@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  // Ledger's few icons: 24-unit strokes, round caps, drawn in the current colour.
+  // Logprob's few icons: 24-unit strokes, round caps, drawn in the current colour.
   const PATHS = {
     search: ["M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m20 20-3.5-3.5"],
     up: ["m6 15 6-6 6 6"],

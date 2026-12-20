@@ -1,11 +1,11 @@
 # Design
 
-Ledger, the design language of Standard Logits: white paper, two washes, three inks, one accent, no
+Logprob, the design language of Standard Logits: white paper, two washes, three inks, one accent, no
 lines.
 
 Every Standard Logits surface (standardlogits.com, neuron-lens.com, drowse.ai, the drowse dashboard)
-is drawn in it, and this package, `@stdlogits/ledger`, defines it: this file and `src/styles`,
-`src/lib`, `src/ui` are the source of truth, and a change here is a change to Ledger. The design system
+is drawn in it, and this package, `@stdlogits/logprob`, defines it: this file and `src/styles`,
+`src/lib`, `src/ui` are the source of truth, and a change here is a change to Logprob. The design system
 made from them (tokens for both themes, the fonts, a brand book with voice, states and contrast, and a
 card per piece) is https://claude.ai/artifact/EySC7fJPJAtVAmhFndggfx; re-sync it when this changes.
 
@@ -96,7 +96,7 @@ The theme is auto (the system's look, stored nowhere), light or dark. The one th
 (`ThemeButton`) steps auto → the system's opposite → the system's own look → auto, showing and naming
 the step it would take, so every step but the last changes the page. Each product stores the choice
 under its own key: `createTheme({ key })` owns it, and `theme-preflight.js`, loaded in the head with
-the same key in `data-ledger-theme-key`, applies it before first paint.
+the same key in `data-logprob-theme-key`, applies it before first paint.
 
 The second ramp is warm where the first is cool, brass to pale gold beside violet through blue to cyan:
 the one difference that survives a 9% tint and red-green colour blindness. It keeps clear of red, of
@@ -144,10 +144,10 @@ through one `loadingdone` listener on the page (`src/lib/fonts.ts`), and never r
 
 ## Pieces (`src/ui`, `src/lib`)
 
-Everything here is exported from `@stdlogits/ledger`. The styles are separate entries:
-`@stdlogits/ledger/ledger.css` (or `fonts.css`, `tokens.css`, `base.css`, in that order), the faces
-`@stdlogits/ledger/fonts/*`, and the pre-paint script `@stdlogits/ledger/theme-preflight.js`. A social card's
-type is `@stdlogits/ledger/card.css` and its paint `@stdlogits/ledger/paint/*` (above, "The marks and the cards").
+Everything here is exported from `@stdlogits/logprob`. The styles are separate entries:
+`@stdlogits/logprob/logprob.css` (or `fonts.css`, `tokens.css`, `base.css`, in that order), the faces
+`@stdlogits/logprob/fonts/*`, and the pre-paint script `@stdlogits/logprob/theme-preflight.js`. A social card's
+type is `@stdlogits/logprob/card.css` and its paint `@stdlogits/logprob/paint/*` (above, "The marks and the cards").
 
 - **Controls.** `Segmented` (a few exclusive options, ink thumb), `Tabs` (many options, text only),
   `Switch`, `IconButton` (36 px round wash), `ThemeButton` (the one theme button), `Icon` (and
@@ -171,7 +171,7 @@ type is `@stdlogits/ledger/card.css` and its paint `@stdlogits/ledger/paint/*` (
   focused target's tip centres on the target). Focus and a tap show it at once.
 - **The theme.** `createTheme({ key })` (`choice`, `system`, `mode`, `start`, `next`, `set`) and
   `theme-preflight.js`.
-- **Translation.** Ledger draws English for foreign text and owns none of it. A product that has
+- **Translation.** Logprob draws English for foreign text and owns none of it. A product that has
   translations installs a `Translator` with `setTranslator` before it mounts (`on`, `maybe`, `inline`,
   `tip`); without one, nothing is a term, contexts show their own text and terms have no tip.
   `FOREIGN`, `FOREIGN_RUN` and `languageName` are the shared helpers. English drawn for foreign text is italic

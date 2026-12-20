@@ -16,12 +16,12 @@ can be previewed small and painted large from the same program. The social
 cards are 1200 × 630 nominal, painted at twice that and reduced
 (`Canvas.save_card`).
 
-Ledger's cards are painted with it (DESIGN.md, "The marks and the cards");
+Logprob's cards are painted with it (DESIGN.md, "The marks and the cards");
 `dusk.py`, beside it, holds what those paintings share.
 
 numpy + scipy + PIL only.
 
-Written by Claude, 2026-11-11, for a9l.im's cards; in Ledger since 0.1.13.
+Written by Claude, 2026-11-11, for a9l.im's cards; in Logprob since 0.1.13.
 """
 from __future__ import annotations
 

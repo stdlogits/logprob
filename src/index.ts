@@ -1,5 +1,5 @@
-// @stdlogits/ledger: Ledger, the design language of Standard Logits. The styles are separate entries
-// (@stdlogits/ledger/ledger.css, or tokens.css, base.css and fonts.css); this is everything else.
+// @stdlogits/logprob: Logprob, the design language of Standard Logits. The styles are separate entries
+// (@stdlogits/logprob/logprob.css, or tokens.css, base.css and fonts.css); this is everything else.
 
 // Pieces.
 export { default as Context } from "./ui/Context.svelte";

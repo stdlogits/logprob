@@ -1,6 +1,6 @@
-# Ledger
+# Logprob
 
-`@stdlogits/ledger` is Ledger, the design language of Standard Logits: flat and borderless, one depth
+`@stdlogits/logprob` is Logprob, the design language of Standard Logits: flat and borderless, one depth
 accent, Wix Madefor, motion on one curve. It holds the tokens, base styles and faces, the motion, the
 tip, the theme, and the Svelte 5 pieces drawn in them. [`DESIGN.md`](DESIGN.md) is the design.
 
@@ -10,7 +10,7 @@ Pin it as a git dependency (Svelte 5.57 or newer, Vite with `@sveltejs/vite-plug
 ships TypeScript and `.svelte` sources for the product to compile):
 
 ```json
-"dependencies": { "@stdlogits/ledger": "github:stdlogits/ledger#v0.1.3" }
+"dependencies": { "@stdlogits/logprob": "github:stdlogits/logprob#v0.2.0" }
 ```
 
 Keep it out of Vite's dependency pre-bundling, and compile it into a server build:
@@ -19,26 +19,26 @@ Keep it out of Vite's dependency pre-bundling, and compile it into a server buil
 // vite.config.ts
 export default defineConfig({
   plugins: [svelte()],
-  optimizeDeps: { exclude: ["@stdlogits/ledger"] },
-  ssr: { noExternal: ["@stdlogits/ledger"] }, // only when the product renders on the server
+  optimizeDeps: { exclude: ["@stdlogits/logprob"] },
+  ssr: { noExternal: ["@stdlogits/logprob"] }, // only when the product renders on the server
 });
 ```
 
-The pre-bundler hands Ledger's runes modules (`theme.svelte.ts`, `translate.svelte.ts`) to Svelte with
-their types still in, so the dev server must serve Ledger as source. Use `@sveltejs/vite-plugin-svelte`
+The pre-bundler hands Logprob's runes modules (`theme.svelte.ts`, `translate.svelte.ts`) to Svelte with
+their types still in, so the dev server must serve Logprob as source. Use `@sveltejs/vite-plugin-svelte`
 7.1.2 or newer: before it, the dev server can't find an excluded package's compiled styles and serves
 each piece's raw `.svelte` source as its stylesheet, which drops the piece's first rule and leaks the
 rest, unscoped, onto the whole page. Production builds were never affected.
 
 ```ts
 // main.ts
-import "@stdlogits/ledger/ledger.css"; // or fonts.css, tokens.css, base.css, in that order
+import "@stdlogits/logprob/logprob.css"; // or fonts.css, tokens.css, base.css, in that order
 ```
 
 ```svelte
 <script lang="ts">
   import { onMount } from "svelte";
-  import { ThemeButton, Token, createTheme, tips } from "@stdlogits/ledger";
+  import { ThemeButton, Token, createTheme, tips } from "@stdlogits/logprob";
   const theme = createTheme({ key: "neuron-lens.theme" });
   onMount(() => theme.start());
 </script>
@@ -54,7 +54,7 @@ Load the pre-paint script in the head with the same key, served from the product
 does):
 
 ```html
-<script src="/theme-preflight.js" data-ledger-theme-key="neuron-lens.theme"></script>
+<script src="/theme-preflight.js" data-logprob-theme-key="neuron-lens.theme"></script>
 ```
 
 A product that has English for foreign text installs a translator before it mounts; without one,
@@ -65,12 +65,12 @@ nothing is a term and contexts show their own text.
 A product's social card is a painting with its name set over it (`DESIGN.md`, "The marks and the cards"). The
 paint is here, as Python source (numpy, scipy and Pillow): `src/paint/brush.py`, a bristle-brush engine in which
 a painting is a program of strokes, and `src/paint/dusk.py`, the depth ramp and the touches the cards share. So
-is the type, `@stdlogits/ledger/card.css`. The scene is the product's own program, which its image script runs
+is the type, `@stdlogits/logprob/card.css`. The scene is the product's own program, which its image script runs
 before setting the type:
 
 ```python
 import sys
-sys.path.insert(0, "node_modules/@stdlogits/ledger/src/paint")
+sys.path.insert(0, "node_modules/@stdlogits/logprob/src/paint")
 from brush import Canvas, FILBERT
 from dusk import W, H, PAPER, RAMP, GLOW, LIGHT, ramp, wash, disc, vignette
 
@@ -83,7 +83,7 @@ cv.save_card("art.png")
 
 ```html
 <html lang="en" data-theme="dark">
-<link rel="stylesheet" href="../../node_modules/@stdlogits/ledger/src/styles/card.css">
+<link rel="stylesheet" href="../../node_modules/@stdlogits/logprob/src/styles/card.css">
 <body style="--tint: color-mix(in oklch, var(--deep) 77%, var(--late))">
   <img class="art" src="art.png" alt="">
   <main class="card"><div class="name">Neuron Lens</div> ... </main>
@@ -127,7 +127,8 @@ Every piece on one page, with the theme button and a stand-in translator: `npm i
 
 Extracted from neuron-lens.com at commit `53753e9dcb79834c7eeef5bef32f0cceda9a1f2f`: `src/styles`,
 `src/assets/fonts`, `src/ui`, `src/lib/{motion,tips,textMotion,theme.svelte}.ts`, `public/theme.js`
-and `DESIGN.md`.
+and `DESIGN.md`. It was called Ledger, as `@stdlogits/ledger`, until 0.2.0; GitHub sends the old
+repository's address here.
 
 ## Credits
 

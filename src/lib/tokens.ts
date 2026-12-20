@@ -1,4 +1,4 @@
-// Tokens and contexts as Ledger shows them (Token, Context). A token is a tokenizer's piece of text: a
+// Tokens and contexts as Logprob shows them (Token, Context). A token is a tokenizer's piece of text: a
 // leading space marks a word start, and a leading U+0001 marks a byte piece (a fragment of a character
 // that is not text by itself). A context is a stretch of text with one token marked: ⟦ ⟧ the token
 // where a unit fired, ⟪ ⟫ the token an attention head read from.

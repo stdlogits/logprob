@@ -1,6 +1,6 @@
 // A stand-in for a product's translations: a few terms, and the English switch. neuron-lens.com's
 // translator reads its catalog's terms.json the same way (README).
-import { FOREIGN, languageName, type Translator } from "@stdlogits/ledger";
+import { FOREIGN, languageName, type Translator } from "@stdlogits/logprob";
 
 /** Term -> [English, romanization, ISO 639-1 language]. */
 const TERMS: Record<string, [string, string, string]> = {

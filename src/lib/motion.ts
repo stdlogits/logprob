@@ -1,4 +1,4 @@
-// Ledger's motion, in one place. One curve, cubic-bezier(.2, 0, 0, 1), for everything. Hover and
+// Logprob's motion, in one place. One curve, cubic-bezier(.2, 0, 0, 1), for everything. Hover and
 // press take 120 ms; a selection glides to its new place in 240 ms; content leaves in 120 ms and
 // arrives in 200 ms with a 6 px rise; lists reveal 24 ms apart, 160 ms at most. Nothing loops.
 import type { TransitionConfig } from "svelte/transition";

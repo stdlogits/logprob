@@ -1,4 +1,4 @@
-// English for text in other languages, when a product has it. Ledger draws the translation (a token or
+// English for text in other languages, when a product has it. Logprob draws the translation (a token or
 // a label's term morphing into its English, a context in italic with its language, a term's tip) but
 // owns no data: a product that translates installs a Translator once, before it mounts, with
 // setTranslator. Without one, nothing is a term, contexts show their own text and terms have no tip.
