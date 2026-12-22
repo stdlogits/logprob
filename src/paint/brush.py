@@ -21,7 +21,7 @@ Logprob's cards are painted with it (DESIGN.md, "The marks and the cards");
 
 numpy + scipy + PIL only.
 
-Written by Claude, 2026-11-11, for a9l.im's cards; in Logprob since 0.1.13.
+Originated for a9l.im's cards; in Logprob since 0.1.13.
 """
 from __future__ import annotations
 

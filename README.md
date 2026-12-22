@@ -132,7 +132,7 @@ repository's address here.
 
 ## Credits
 
-By a9lim, treetown and Claude. Wix Madefor is by the Wix Madefor Project Authors, under the SIL Open
+By a9lim and treetown. Wix Madefor is by the Wix Madefor Project Authors, under the SIL Open
 Font License 1.1 (`src/fonts/LICENSE-Wix-Madefor.txt`).
 
 ## License

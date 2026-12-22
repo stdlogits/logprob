@@ -8,8 +8,6 @@ every such painting uses; the scene is each product's own program.
     import sys; sys.path.insert(0, ".../node_modules/@stdlogits/logprob/src/paint")
     from brush import Canvas
     from dusk import W, H, PAPER, LIGHT, RAMP, GLOW, ramp, wash, disc, vignette
-
-Written by Claude, 2026-11-16.
 """
 import numpy as np
 
