@@ -182,6 +182,8 @@ export function tips(root: HTMLElement) {
     if (hide) hideTip();
   }
 
+  /** The keyboard's focus is on the current target. A click leaves the focus there too, but its tip goes with the mouse. */
+  const keyed = () => !!current?.contains(document.activeElement) && document.activeElement!.matches(":focus-visible");
   const targetOf = (event: Event) => (event.target as Element | null)?.closest?.<HTMLElement>(TARGET) ?? null;
   const over = (event: Event) => {
     const target = targetOf(event);
@@ -190,7 +192,9 @@ export function tips(root: HTMLElement) {
   };
   const out = (event: PointerEvent | FocusEvent) => {
     // Focus-driven scrolling moves the element under a still pointer: keep a focused target's tip.
-    if (event.type === "pointerout" && current?.contains(document.activeElement)) return;
+    if (event.type === "pointerout" && keyed()) return;
+    // A finger lifting is a pointerout too, and a second tap on a target brings no new focus to show its tip again.
+    if (event instanceof PointerEvent && event.pointerType !== "mouse" && current?.contains(document.activeElement)) return;
     const next = event.relatedTarget as Element | null;
     if (next && tip?.contains(next)) return;
     if (!next || !current?.contains(next)) {
@@ -208,7 +212,7 @@ export function tips(root: HTMLElement) {
   const scroll = () => {
     if (!current) return;
     const box = current.getBoundingClientRect();
-    if ((current.contains(document.activeElement) || current.matches(":hover")) && box.bottom > 0 && box.top < window.innerHeight) { if (revealed) show(current, false); }
+    if ((keyed() || current.matches(":hover")) && box.bottom > 0 && box.top < window.innerHeight) { if (revealed) show(current, false); }
     else leave();
   };
 

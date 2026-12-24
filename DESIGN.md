@@ -168,7 +168,8 @@ type is `@stdlogits/logprob/card.css` and its paint `@stdlogits/logprob/paint/*`
   call `showTip`/`hideTip`. Tokens inside a `data-link-scope` light up their
   variants at once. A mouse's tip waits for the pointer to rest on its target for 0.1 s (`TIP_DELAY`),
   every time it moves to a new target, and sits centred over the pointer, above the line it rests on (a
-  focused target's tip centres on the target). Focus and a tap show it at once.
+  focused target's tip centres on the target). Focus and a tap show it at once. It goes when the mouse
+  leaves, clicked or not, unless the target has the keyboard's focus.
 - **The theme.** `createTheme({ key })` (`choice`, `system`, `mode`, `start`, `next`, `set`) and
   `theme-preflight.js`.
 - **Translation.** Logprob draws English for foreign text and owns none of it. A product that has
