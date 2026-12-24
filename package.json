@@ -1,6 +1,6 @@
 {
   "name": "@stdlogits/logprob",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Logprob, the design language of Standard Logits: tokens, the Wix Madefor faces, motion on one curve and the Svelte 5 pieces drawn in them.",
   "license": "AGPL-3.0-or-later",
   "repository": {

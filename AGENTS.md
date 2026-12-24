@@ -59,7 +59,7 @@ side effect of serving one product.
 As a git dependency at a tag or a commit, never a branch:
 
 ```json
-"dependencies": { "@stdlogits/logprob": "github:stdlogits/logprob#v0.2.0" }
+"dependencies": { "@stdlogits/logprob": "github:stdlogits/logprob#v0.2.1" }
 ```
 
 To release: bump `version` in `package.json`, commit, tag `v<version>`, push the tag; each product then
